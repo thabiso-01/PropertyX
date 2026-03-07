@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Invest</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f8f9fa;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      padding: 1rem 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      clear: both;
+      overflow: auto;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0;
+      padding: 0 2rem;
+      display: inline-block;
+    }
+
+    .header-right {
+      float: right;
+      padding: 1.5rem 2rem 0 0;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .user-info span {
+      font-size: 0.9rem;
+    }
+
+    .user-balance {
+      font-weight: 600;
+      color: #ffc107;
+    }
+
+    nav {
+      display: flex;
+      gap: 0;
+    }
+
+    nav a, .logout-btn {
+      color: white;
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid transparent;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    nav a:hover, .logout-btn:hover {
+      border-bottom-color: #ffc107;
+      color: #ffc107;
+    }
+
+    nav a.active {
+      border-bottom-color: #ffc107;
+      color: #ffc107;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+      color: white;
+      padding: 5rem 2rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      opacity: 0.95;
+    }
+
+    /* Properties Section */
+    .properties {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+
+    .properties h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #1e3c72;
+      text-align: center;
+    }
+
+    .properties-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .property-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      padding: 0;
+    }
+
+    .property-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .property-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .property-card h3 {
+      padding: 1.5rem 1.5rem 1rem;
+      font-size: 1.5rem;
+      color: #1e3c72;
+    }
+
+    .property-card p {
+      padding: 0.3rem 1.5rem;
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    .property-card strong {
+      color: #2a5298;
+    }
+
+    .property-card input {
+      width: calc(100% - 3rem);
+      margin: 1.5rem 1.5rem 1rem;
+      padding: 0.75rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .property-card input:focus {
+      outline: none;
+      border-color: #2a5298;
+      box-shadow: 0 0 5px rgba(42, 82, 152, 0.2);
+    }
+
+    .property-card button {
+      width: calc(100% - 3rem);
+      margin: 0 1.5rem 1.5rem;
+      padding: 0.75rem;
+      background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .property-card button:hover {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      box-shadow: 0 4px 10px rgba(42, 82, 152, 0.3);
+    }
+
+    .property-card button:active {
+      transform: scale(0.98);
+    }
+
+    /* Dashboard Section */
+    .dashboard {
+      background: white;
+      padding: 3rem 2rem;
+      border-radius: 10px;
+      max-width: 1200px;
+      margin: 2rem auto;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      margin-bottom: 3rem;
+    }
+
+    .dashboard h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #1e3c72;
+      text-align: center;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .stat {
+      background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 500;
+      box-shadow: 0 4px 10px rgba(42, 82, 152, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .stat:hover {
+      transform: translateY(-3px);
+    }
+
+    .stat span {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-top: 0.5rem;
+      color: #ffc107;
+    }
+
+    /* Footer */
+    footer {
+      background: #1e3c72;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    }
+
+    footer p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 1.5rem;
+        padding: 0 1rem;
+      }
+
+      .header-right {
+        float: none;
+        padding: 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        flex-direction: column;
+      }
+
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      nav a, .logout-btn {
+        margin: 0.5rem 1rem;
+      }
+
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .properties-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>PropertyInvest</h1>
+  <div class="header-right">
+    <div class="user-info">
+      <span id="userName">Welcome</span>
+      <span class="user-balance">Balance: <span id="userBalance">R0</span></span>
+    </div>
+    <nav>
+      <a href="index.html" class="active">Properties</a>
+      <a href="myInvestment.html">My Investments</a>
+      <a href="functionality.html">How It Works</a>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h2>Invest in Property With As Little As R500</h2>
+  <p>Own a share of real estate and earn monthly income.</p>
+</section>
+
+<section class="properties">
+  <h2>Available Properties</h2>
+  <div class="properties-grid" id="propertiesGrid">
+    <!-- Properties will be loaded here by JavaScript -->
+  </div>
+</section>
+<!-- Add this before <section class="dashboard"> -->
+<section class="deposit-section">
+  <h2>Add Funds to Your Account</h2>
+  <div id="depositAlert" class="alert"></div>
+  <form id="depositForm" onsubmit="handleDeposit(event)">
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+      <input 
+        type="number" 
+        id="depositAmount" 
+        placeholder="Amount to deposit (R)" 
+        min="100" 
+        step="0.01" 
+        required
+        style="padding: 0.75rem; font-size: 1rem; width: 250px; border: 2px solid #e0e0e0; border-radius: 5px; transition: border-color 0.3s ease;"
+      >
+      <button 
+        type="submit" 
+        style="padding: 0.75rem 2rem; background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; border: none; border-radius: 5px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.3s ease;"
+      >
+        Deposit Now
+      </button>
+    </div>
+  </form>
+</section>
+
+<section class="dashboard">
+  <h2>My Investment Dashboard</h2>
+  <div class="stats">
+    <div class="stat">Total Invested<br><span id="totalInvested">R0</span></div>
+    <div class="stat">Monthly Profit<br><span id="monthlyProfit">R0</span></div>
+    <div class="stat">Maintenance<br><span id="maintenance">R0</span></div>
+    <div class="stat">Net Return<br><span id="netReturn">R0</span></div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 PropertyInvest – Invest Together. Grow Together.</p>
+</footer>
+
+<script src="auth.js"></script>
+<script src="database.js"></script>
+<script src="script.js"></script>
+<script>
+  // Initialize page
+  document.addEventListener('DOMContentLoaded', function() {
+    // Check if user is logged in
+    if (!authManager.isLoggedIn()) {
+      window.location.href = 'Login.html';
+      return;
+    }
+
+    const currentUser = authManager.getCurrentUser();
+    
+    // Update header with user info
+    document.getElementById('userName').innerText = 'Welcome, ' + currentUser.fullName;
+    document.getElementById('userBalance').innerText = 'R' + currentUser.balance.toLocaleString();
+
+    // Load properties
+    loadProperties();
+
+    // Update dashboard
+    updateDashboard(currentUser);
+  });
+
+  function loadProperties() {
+    const properties = dbManager.getAllProperties();
+    const grid = document.getElementById('propertiesGrid');
+    grid.innerHTML = '';
+
+    properties.forEach(property => {
+      const card = document.createElement('div');
+      card.className = 'property-card';
+      card.innerHTML = `
+        <img src="${property.image}" alt="Property">
+        <h3>${property.name}</h3>
+        <p><strong>Property Value:</strong> R${property.value.toLocaleString()}</p>
+        <p><strong>Invested:</strong> R${property.invested.toLocaleString()}</p>
+        <p><strong>Monthly Profit:</strong> R${property.monthlyProfit.toLocaleString()}</p>
+        <p><strong>Maintenance:</strong> R${property.maintenance.toLocaleString()}</p>
+        <input type="number" placeholder="Amount to invest (R)" min="500">
+        <button onclick="invest()">Invest</button>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function logout() {
+    if (confirm('Are you sure you want to logout?')) {
+      authManager.logoutUser();
+      window.location.href = 'Login.html';
+    }
+  }
+
+  function updateUserBalance() {
+    const currentUser = authManager.getCurrentUser();
+    document.getElementById('userBalance').innerText = 'R' + currentUser.balance.toLocaleString();
+  }
+</script>
+
+</body>
+</html>

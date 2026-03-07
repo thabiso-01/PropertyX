@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How It Works - PropertyInvest</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f8f9fa;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      padding: 1rem 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0;
+      padding: 0 2rem;
+      display: inline-block;
+    }
+
+    nav {
+      float: right;
+      padding: 1.5rem 2rem 0 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav a:hover {
+      border-bottom-color: #ffc107;
+      color: #ffc107;
+    }
+
+    nav a.active {
+      border-bottom-color: #ffc107;
+      color: #ffc107;
+    }
+
+    /* Page Title */
+    .page-title {
+      background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+      color: white;
+      padding: 3rem 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .page-title h2 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-title p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+
+    /* Main Content */
+    .main-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      margin-bottom: 3rem;
+    }
+
+    /* Steps Section */
+    .steps-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .steps-section h3 {
+      color: #1e3c72;
+      margin-bottom: 2rem;
+      font-size: 1.8rem;
+      text-align: center;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .step-card {
+      text-align: center;
+      padding: 2rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .step-card:hover {
+      transform: translateY(-5px);
+      border-color: #2a5298;
+      box-shadow: 0 8px 20px rgba(42, 82, 152, 0.15);
+    }
+
+    .step-number {
+      display: inline-block;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+      color: white;
+      border-radius: 50%;
+      line-height: 60px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .step-card h4 {
+      color: #1e3c72;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .step-card p {
+      color: #666;
+      line-height: 1.8;
+    }
+
+    /* Features Section */
+    .features-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .features-section h3 {
+      color: #1e3c72;
+      margin-bottom: 2rem;
+      font-size: 1.8rem;
+      text-align: center;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature {
+      padding: 1.5rem;
+      border-left: 4px solid #2a5298;
+      background: #f8f9fa;
+      border-radius: 5px;
+    }
+
+    .feature h4 {
+      color: #1e3c72;
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .feature p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+    }
+
+    .faq-section h3 {
+      color: #1e3c72;
+      margin-bottom: 2rem;
+      font-size: 1.8rem;
+      text-align: center;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #e0e0e0;
+      padding: 1.5rem 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #1e3c72;
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .faq-toggle {
+      display: inline-block;
+      width: 25px;
+      height: 25px;
+      background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+      color: white;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 25px;
+      font-weight: bold;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-toggle {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      display: none;
+      padding-top: 1rem;
+      color: #666;
+      line-height: 1.8;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+      color: white;
+      padding: 3rem 2rem;
+      border-radius: 10px;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .cta-section h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .cta-section p {
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.95;
+    }
+
+    .cta-button {
+      background: #ffc107;
+      color: #1e3c72;
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 5px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .cta-button:hover {
+      background: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    /* Footer */
+    footer {
+      background: #1e3c72;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    }
+
+    footer p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 1.5rem;
+        padding: 0 1rem;
+      }
+
+      nav {
+        float: none;
+        padding: 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      nav a {
+        margin: 0.5rem 1rem;
+      }
+
+      .page-title h2 {
+        font-size: 1.8rem;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>PropertyInvest</h1>
+  <nav>
+    <a href="index.html">Properties</a>
+    <a href="myInvestment.html">My Investments</a>
+    <a href="functionality.html" class="active">How It Works</a>
+    <a href="Login.html">Login</a>
+  </nav>
+</header>
+
+<section class="page-title">
+  <h2>How It Works</h2>
+  <p>Simple steps to start investing in premium real estate</p>
+</section>
+
+<div class="main-content">
+  <section class="steps-section">
+    <h3>Get Started in 4 Easy Steps</h3>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <h4>Create Account</h4>
+        <p>Sign up and complete your profile with basic information and bank details.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <h4>Browse Properties</h4>
+        <p>Explore our curated selection of high-quality properties available for investment.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <h4>Invest</h4>
+        <p>Choose your investment amount starting from just R500 and complete the transaction.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">4</div>
+        <h4>Earn Returns</h4>
+        <p>Receive monthly income from rental yields directly to your account.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-section">
+    <h3>Why Choose PropertyInvest?</h3>
+    <div class="features-grid">
+      <div class="feature">
+        <h4>✓ Low Minimum Investment</h4>
+        <p>Start with as little as R500 and own a share of premium properties across South Africa.</p>
+      </div>
+
+      <div class="feature">
+        <h4>✓ Consistent Monthly Income</h4>
+        <p>Receive predictable rental income every month directly to your bank account.</p>
+      </div>
+
+      <div class="feature">
+        <h4>✓ Professional Management</h4>
+        <p>Our expert team handles all property maintenance and tenant management.</p>
+      </div>
+
+      <div class="feature">
+        <h4>✓ Transparent Returns</h4>
+        <p>Track your investments in real-time with detailed performance analytics.</p>
+      </div>
+
+      <div class="feature">
+        <h4>✓ Diversified Portfolio</h4>
+        <p>Spread your investments across multiple properties in different locations.</p>
+      </div>
+
+      <div class="feature">
+        <h4>✓ Easy Withdrawals</h4>
+        <p>Request partial or full withdrawals of your investment anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <h3>Frequently Asked Questions</h3>
+    
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>How do I withdraw my investment?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        You can request a withdrawal at any time through your investment dashboard. The withdrawal will be processed within 5-7 business days to your registered bank account.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>What is the minimum investment amount?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        The minimum investment amount is R500. However, to maximize returns, most investors start with at least R5,000.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>When do I receive my monthly returns?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        Monthly returns are deposited to your registered bank account between the 25th-30th of each month, depending on rental collection timings.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Is my investment protected?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        Yes. Your investment is secured by the property itself, and all transactions are insured. You are a co-owner of the property with legal rights.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>What are the fees?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        We charge a 2% annual management fee and a 1% transaction fee on investments. All other costs are transparent and included in maintenance deductions.
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h3>Ready to Start Investing?</h3>
+    <p>Join hundreds of South Africans building wealth through real estate</p>
+    <a href="index.html" class="cta-button">Browse Properties Now</a>
+  </section>
+</div>
+
+<footer>
+  <p>© 2026 PropertyInvest – Invest Together. Grow Together.</p>
+</footer>
+
+<script>
+  // FAQ Toggle
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', function() {
+      this.classList.toggle('active');
+    });
+  });
+</script>
+
+</body>
+</html>
